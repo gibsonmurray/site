@@ -9,15 +9,17 @@
         "build": "next build",
         "start": "next start",
         "lint": "eslint app components",
-        "typecheck": "tsc --noEmit"
+        "typecheck": "tsc --noEmit",
+        "test": "bun test"
     },
     "dependencies": {
         "geist": "^1.7.2",
         "lottie-react": "^2.4.1",
-        "motion": "^12.42.2",
-        "next": "^16.2.10",
-        "react": "^19.2.7",
-        "react-dom": "^19.2.7",
+        "motion": "^12.43.0",
+        "next": "^16.2.12",
+        "parse5": "^8.0.1",
+        "react": "^19.2.8",
+        "react-dom": "^19.2.8",
         "react-icons": "^5.7.0"
     },
     "devDependencies": {
@@ -27,9 +29,9 @@
         "@semantic-release/npm": "^13.1.5",
         "@semantic-release/release-notes-generator": "^14.1.1",
         "@types/node": "^25.9.3",
-        "@types/react": "^19.2.17",
-        "@types/react-dom": "^19.2.3",
-        "eslint": "^9.39.1",
+        "@types/react": "^19.2.18",
+        "@types/react-dom": "^19.2.4",
+        "eslint": "^9.39.5",
         "eslint-config-next": "^16.2.10",
         "semantic-release": "^25.0.8",
         "typescript": "^5.9.3"

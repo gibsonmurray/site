@@ -5,6 +5,7 @@ import { motion } from "motion/react"
 import { FaGithub, FaInstagram, FaLinkedin } from "react-icons/fa"
 import { LuBookOpen, LuExternalLink, LuMail } from "react-icons/lu"
 import { SiSubstack } from "react-icons/si"
+import type { CurrentlyReading } from "@/lib/goodreads"
 
 const LINKS_REVEAL = {
     hidden: {
@@ -47,14 +48,6 @@ const LISTENING_REVEAL = {
     },
 }
 
-type CurrentlyReading = {
-    title: string
-    author: string
-    cover: string
-    progress: number | null
-    url: string
-}
-
 const CURRENTLY_READING_FALLBACK: CurrentlyReading = {
     title: "Dune",
     author: "Frank Herbert",
@@ -71,10 +64,10 @@ type RecentlyPlayed = {
 }
 
 const RECENTLY_PLAYED_FALLBACK: RecentlyPlayed = {
-    title: "HOLD STILL",
-    artist: "The Kid LAROI",
-    cover: "https://i1.sndcdn.com/artworks-yXkV7hohH4f5-0-t500x500.jpg",
-    url: "https://open.spotify.com/",
+    title: "Paul's Dream",
+    artist: "Hans Zimmer",
+    cover: "https://s40830.pcdn.co/wp-content/uploads/2023/04/DUNE_PaulsDream.jpg",
+    url: "https://open.spotify.com/track/37PudxvY0tp3VeGqudCJfJ",
 }
 
 type SiteLink = {
@@ -233,13 +226,14 @@ export function ReaderFooter({ visible }: { visible: boolean }) {
                 initial="hidden"
                 variants={READING_REVEAL}
             >
-                {/* The cover URL is supplied at runtime by Goodreads. */}
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                    className="currently-reading-cover"
-                    src={currentlyReading.cover}
-                    alt={`Cover of ${currentlyReading.title} by ${currentlyReading.author}`}
-                />
+                {currentlyReading.cover && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                        className="currently-reading-cover"
+                        src={currentlyReading.cover}
+                        alt={`Cover of ${currentlyReading.title} by ${currentlyReading.author}`}
+                    />
+                )}
                 <div className="currently-reading-copy">
                     <motion.p className="currently-reading-label" initial="hidden" whileHover="visible">
                         <BookIcon />
